@@ -104,12 +104,20 @@ public:
     std::pair<vk::raii::Buffer, vk::raii::DeviceMemory> createBuffer(vk::DeviceSize size, vk::BufferUsageFlags usage,
                                                                      vk::MemoryPropertyFlags properties);
     void copyBuffer(vk::raii::Buffer& srcBuffer, vk::raii::Buffer& dstBuffer, vk::DeviceSize size);
+    vk::raii::CommandBuffer beginSingleTimeCommands();
+    void endSingleTimeCommands(vk::raii::CommandBuffer&& commandBuffer);
     void vkCreateDescriptorSetLayout();
     void vkCreateUniformBuffers();
     void updateUniformBuffer(uint32_t currentImage);
     void vkCreateDescriptorPool();
     void vkCreateDescriptorSets();
+    void VKCreateTextureImage();
+    std::pair<vk::raii::Image, vk::raii::DeviceMemory> vkCreateImage(uint32_t width, uint32_t height, vk::Format format,
+                                                                     vk::ImageTiling tiling, vk::ImageUsageFlags usage,
+                                                                     vk::MemoryPropertyFlags properties);
 
+    void VKCreateTextureImageView();
+    vk::raii::ImageView VKCreateImageView(vk::Image const& image, vk::Format format);
     void initVulkan();
 
     void onStart();
@@ -171,6 +179,10 @@ private:
     vk::raii::DescriptorPool m_vkDescriptorPool = nullptr;
     std::vector<vk::raii::DescriptorSet> m_vkDescriptorSets;
 
+    vk::raii::Image        textureImage       = nullptr;
+    vk::raii::DeviceMemory textureImageMemory = nullptr;
+
+    vk::raii::ImageView textureImageView = nullptr;
 
     uint32_t m_frameIndex = 0;
 

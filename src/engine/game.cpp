@@ -205,6 +205,8 @@ void Game::initVulkan() {
     vkCreateDescriptorSetLayout();
     vkCreateGraphicsPipeline();
     vkCreateCommandPool();
+    VKCreateTextureImage();
+    VKCreateTextureImageView();
     vkCreateVertexBuffer();
     vkCreateIndexBuffer();
     vkCreateUniformBuffers();
